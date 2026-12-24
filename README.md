@@ -14,7 +14,7 @@ framework de interface nem redesenhar o site. Os URLs originais terminados em
 3. Se solicitado, selecione o preset **Express**. Use a raiz do projeto onde
    estão `app.js`, `package.json` e `vercel.json`.
 4. Mantenha a configuração fornecida no `vercel.json`: o Vercel instala as
-   dependências com `npm ci`, e o script de pós-instalação prepara
+   dependências com `npm ci --include=dev`, e o script de pós-instalação prepara
    `public/vendor/` automaticamente. Não defina pasta de saída `dist`.
    O servidor Express e a pasta `public/` são detectados automaticamente.
 5. Clique em **Deploy**.
@@ -73,8 +73,10 @@ npm ci
 npm start
 ```
 
-O comando `npm ci` também gera `public/vendor/` com as bibliotecas do site.
-Não envie essa pasta nem `node_modules/` ao GitHub. Caso precise regenerar
+O comando `npm ci` também gera `public/vendor/` e
+`src/generated/sanitize-html.cjs` automaticamente para assegurar a
+compatibilidade com o runtime do Vercel.
+Não envie essas pastas geradas nem `node_modules/` ao GitHub. Caso precise regenerar
 os recursos sem reinstalar dependências, execute `npm run build`.
 
 Abra `http://localhost:3000`. Para habilitar MySQL localmente, copie
@@ -114,7 +116,8 @@ ecologica-vercel/
 ├── scripts/
 │   ├── start.js
 │   ├── admin.js
-│   └── vendor.js          # Prepara os arquivos públicos das dependências
+│   ├── vendor.js          # Prepara os arquivos públicos das dependências
+│   └── sanitizer.js       # Empacota a sanitização para o runtime do Vercel
 └── tests/
     └── site.test.js
 ```
@@ -159,3 +162,10 @@ Documentação oficial: https://vercel.com/docs/frameworks/backend/express
   JavaScript ou recursos ausentes; o carrossel inicializou corretamente.
 - O editor de publicação também foi verificado no navegador com uma conta de
   administração simulada.
+
+### Compatibilidade com o ambiente Vercel
+
+O sanitizador HTML fica empacotado em CommonJS durante a instalação, evitando
+o erro ERR_REQUIRE_ESM com a dependência htmlparser2.
+Use `npm run test:runtime` para rodar os testes com o carregamento de módulos
+ESM por require() desativado, reproduzindo a restrição do runtime.

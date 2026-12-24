@@ -1,5 +1,5 @@
 import ejs from 'ejs';
-import sanitizeHtml from 'sanitize-html';
+import sanitizeHtml from './generated/sanitize-html.cjs';
 import templates from './templates.js';
 
 const escape = ejs.escapeXML;
