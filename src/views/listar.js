@@ -7,13 +7,16 @@ export default `
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Listar Notícias</title>
     <link rel="stylesheet" href="paginas.css">
+    <link rel="stylesheet" href="/vendor/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" href="/responsive.css">
+    <script src="/responsive.js" defer></script>
 </head>
-<body>
+<body class="page-listar">
     <!-- Cabeçalho -->
-    <nav>
+    <nav aria-label="Navegação principal">
         <div class="nav-bar">
-            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg"></a></div>
-            <div class="menu">
+            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg" alt="ECOlógica — página inicial"></a></div>
+            <div class="menu" id="site-navigation">
                 <ul class="nav-links">
                     <li><a href="index.php">Home</a></li>
                     <li><a href="residuos.php">Tipos de Resíduos</a></li>

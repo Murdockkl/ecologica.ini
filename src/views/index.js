@@ -13,17 +13,19 @@ export default `
 
     <!-- Ícones -->
     <link href='/vendor/boxicons/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/responsive.css">
+    <script src="/responsive.js" defer></script>
 </head>
 
-<body>
+<body class="page-index">
     <!-- Cabeçalho -->
-    <nav>
+    <nav aria-label="Navegação principal">
         <!-- Logo -->
         <div class="nav-bar">
-            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg"></a></div>
+            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg" alt="ECOlógica — página inicial"></a></div>
 
             <!-- Páginas destacadas -->
-            <div class="menu">
+            <div class="menu" id="site-navigation">
                 <ul class="nav-links">
                     <li><a href="index.php">Home</a></li>
                     <li><a href="residuos.php">Tipos de Resíduos</a></li>
@@ -74,8 +76,8 @@ export default `
     <h1 class="titulo-carrossel">Em destaque</h1>
 
     <div class="carrossel">
-        <i class='bx bxs-left-arrow prev'></i>
-        <i class='bx bxs-right-arrow next'></i>
+        <button class="prev" type="button" aria-label="Notícia anterior"><i class='bx bxs-left-arrow' aria-hidden="true"></i></button>
+        <button class="next" type="button" aria-label="Próxima notícia"><i class='bx bxs-right-arrow' aria-hidden="true"></i></button>
 
         <div class="conteudo">
             <%- destaqueHtml %>
@@ -91,7 +93,7 @@ export default `
 </div>
 
     <!-- Botão para voltar ao topo-->
-    <a class="topbtn" href="#"><i class="bx bxs-chevron-up"></i></a>
+    <a class="topbtn" href="#" aria-label="Voltar ao topo"><i class="bx bxs-chevron-up"></i></a>
 
     <!-- Rodapé -->
     <footer class="footer">
@@ -125,13 +127,17 @@ export default `
     <!-- Script do carrossel Slick -->
     <script type="text/javascript" src="/vendor/slick/slick.min.js"></script>
     <script>
-        $('.conteudo').slick({
+        if (window.jQuery && jQuery.fn.slick) $('.carrossel .conteudo').slick({
             slidesToShow: 3,
             slidesToScroll: 1,
             autoplay: true,
             autoplaySpeed: 4000,
             nextArrow: $('.next'),
             prevArrow: $('.prev'),
+            responsive: [
+                { breakpoint: 1024, settings: { slidesToShow: 2 } },
+                { breakpoint: 680, settings: { slidesToShow: 1 } }
+            ],
         });
 </script>
 

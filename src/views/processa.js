@@ -17,16 +17,18 @@ export default `
             window.location.href = 'index.php';
         }, 3000);
     </script>
+    <link rel="stylesheet" href="/responsive.css">
+    <script src="/responsive.js" defer></script>
 </head>
-<body>
+<body class="page-processa">
       <!-- Cabeçalho -->
-      <nav>
+      <nav aria-label="Navegação principal">
         <!-- Logo -->
         <div class="nav-bar">
-            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg"></a></div>
+            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg" alt="ECOlógica — página inicial"></a></div>
 
             <!-- Páginas destacadas -->
-            <div class="menu">
+            <div class="menu" id="site-navigation">
                 <ul class="nav-links">
                     <li><a href="index.php">Home</a></li>
                     <li><a href="residuos.php">Tipos de Resíduos</a></li>

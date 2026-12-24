@@ -11,16 +11,18 @@ export default `
 
 <!-- Ícones -->
 <link href='/vendor/boxicons/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/responsive.css">
+    <script src="/responsive.js" defer></script>
 </head>
-<body>
+<body class="page-salvar_noticia">
      <!-- Cabeçalho -->
-     <nav>
+     <nav aria-label="Navegação principal">
         <!-- Logo -->
         <div class="nav-bar">
-            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg"></a></div>
+            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg" alt="ECOlógica — página inicial"></a></div>
 
             <!-- Páginas destacadas -->
-            <div class="menu">
+            <div class="menu" id="site-navigation">
                 <ul class="nav-links">
                     <li><a href="index.php">Home</a></li>
                     <li><a href="residuos.php">Tipos de Resíduos</a></li>

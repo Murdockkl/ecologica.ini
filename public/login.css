@@ -124,3 +124,34 @@ button[type="submit"]:hover {
     right: 10px;
     width: 7%;
 }
+/* Formulários adaptáveis a celulares, tablets e telas de baixa altura. */
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: 24px 16px;
+}
+#form-login, #form-cadastro { width: min(100%, 350px); }
+.caixa-login-cadastro { width: 100%; }
+.grupo-de-entrada input { min-height: 44px; font-size: 16px; }
+.grupo-de-entrada input:not([type="password"]) { padding-right: 10px; }
+.grupo-de-entrada:has(button) input { padding-right: 86px; }
+.grupo-de-entrada button {
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+    transform: none;
+    min-height: 32px;
+}
+button[type="submit"] { min-height: 44px; font-size: 16px; }
+.ecologica { width: clamp(64px, 7vw, 100px); height: auto; }
+@media (max-width: 600px), (max-height: 620px) {
+    body { align-items: flex-start; }
+    #form-login, #form-cadastro { margin-block: auto; }
+    .ecologica {
+        position: static;
+        display: block;
+        width: 80px;
+        margin: 0 auto 18px;
+    }
+}

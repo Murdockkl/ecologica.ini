@@ -14,17 +14,19 @@ export default `
     <link href='/vendor/boxicons/css/boxicons.min.css' rel='stylesheet'>
 
     <title>Teste ECO</title>
+    <link rel="stylesheet" href="/responsive.css">
+    <script src="/responsive.js" defer></script>
 </head>
 
-<body>
+<body class="page-pnrs">
    <!-- Cabeçalho -->
-   <nav>
+   <nav aria-label="Navegação principal">
         <!-- Logo -->
         <div class="nav-bar">
-            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg"></a></div>
+            <div class="logo-cabecalho"><a href="index.php"><img src="logos/logo.jpg" alt="ECOlógica — página inicial"></a></div>
 
             <!-- Páginas destacadas -->
-            <div class="menu">
+            <div class="menu" id="site-navigation">
                 <ul class="nav-links">
                     <li><a href="index.php">Home</a></li>
                     <li><a href="residuos.php">Tipos de Resíduos</a></li>
@@ -140,7 +142,7 @@ export default `
     </div>
 
     <!-- Botão pra voltar ao topo-->
-    <a class="topbtn" href="#"><i class="bx bxs-chevron-up"></i></a>
+    <a class="topbtn" href="#" aria-label="Voltar ao topo"><i class="bx bxs-chevron-up"></i></a>
 
     <!-- Rodapé -->
     <footer class="footer">
